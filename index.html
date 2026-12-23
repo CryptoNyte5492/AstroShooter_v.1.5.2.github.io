@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open World Racing - Phase 1</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+    
+    <div id="ui-container">
+        <div id="speedometer">
+            <div id="speed-value">0</div>
+            <div id="speed-unit">KM/H</div>
+        </div>
+        
+        <div id="controls-info">
+            <h3>Controls</h3>
+            <p><strong>W</strong> - Accelerate</p>
+            <p><strong>S</strong> - Brake / Reverse</p>
+            <p><strong>A</strong> - Steer Left</p>
+            <p><strong>D</strong> - Steer Right</p>
+            <p><strong>Space</strong> - Handbrake</p>
+        </div>
+    </div>
+    
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>Open World Racing</h1>
+            <p>Phase 1 - Loading...</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+    
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.js"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
