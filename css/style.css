@@ -11,90 +11,363 @@ body {
     color: #fff;
 }
 
-#game-container {
+button {
+    font: inherit;
+}
+
+#game-container,
+#game-container canvas {
     width: 100vw;
     height: 100vh;
-    position: relative;
+    display: block;
 }
 
 #ui-container {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
+    inset: 0;
     pointer-events: none;
     z-index: 100;
 }
 
-#speedometer {
+#top-bar {
     position: absolute;
-    bottom: 30px;
-    right: 30px;
-    background: rgba(0, 0, 0, 0.7);
-    border: 2px solid #00ff88;
-    border-radius: 15px;
-    padding: 20px 30px;
-    text-align: center;
-    min-width: 150px;
+    top: 24px;
+    left: 24px;
+    right: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+#vehicle-label {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 12px 16px;
+    background: rgba(5, 15, 20, 0.72);
+    border-left: 3px solid #00ff88;
+    border-radius: 8px;
     backdrop-filter: blur(10px);
 }
 
-#speed-value {
-    font-size: 48px;
-    font-weight: bold;
+#vehicle-category {
     color: #00ff88;
-    text-shadow: 0 0 10px #00ff88;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#vehicle-name {
+    font-size: 20px;
+}
+
+#garage-toggle,
+#garage-close {
+    pointer-events: auto;
+    cursor: pointer;
+    color: #fff;
+    background: rgba(5, 15, 20, 0.78);
+    border: 1px solid rgba(0, 255, 136, 0.6);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    backdrop-filter: blur(10px);
+}
+
+#garage-toggle:hover,
+#garage-close:hover {
+    background: rgba(0, 255, 136, 0.18);
+}
+
+#minimap-panel {
+    position: absolute;
+    top: 88px;
+    right: 24px;
+    width: 180px;
+    padding: 8px;
+    background: rgba(5, 15, 20, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+}
+
+#minimap {
+    display: block;
+    width: 180px;
+    height: 180px;
+    border-radius: 5px;
+}
+
+#minimap-panel > span {
+    display: block;
+    margin-top: 6px;
+    color: #9fb0b8;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-align: center;
+}
+
+#speedometer {
+    position: absolute;
+    right: 24px;
+    bottom: 24px;
+    width: 210px;
+    padding: 16px 20px;
+    text-align: center;
+    background: rgba(5, 15, 20, 0.78);
+    border: 1px solid rgba(0, 255, 136, 0.55);
+    border-radius: 14px;
+    backdrop-filter: blur(10px);
+}
+
+#speedometer.collision {
+    animation: collision-flash 0.18s linear;
+}
+
+#gear {
+    position: absolute;
+    top: 14px;
+    left: 16px;
+    color: #ffcf4a;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+#speed-value {
+    color: #00ff88;
+    font-size: 52px;
+    font-weight: 800;
     line-height: 1;
+    text-shadow: 0 0 14px rgba(0, 255, 136, 0.65);
 }
 
 #speed-unit {
-    font-size: 14px;
-    color: #888;
-    margin-top: 5px;
+    margin-top: 4px;
+    color: #9fb0b8;
+    font-size: 11px;
     letter-spacing: 2px;
+}
+
+#speed-track {
+    height: 5px;
+    margin-top: 12px;
+    overflow: hidden;
+    background: #26343a;
+    border-radius: 4px;
+}
+
+#speed-fill {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #00ff88, #ffcf4a, #ff5454);
+    transition: width 0.08s linear;
+}
+
+#drift-indicator {
+    height: 16px;
+    margin-top: 8px;
+    color: #ffcf4a;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 3px;
+    opacity: 0;
+}
+
+#drift-indicator.active {
+    opacity: 1;
+    animation: drift-pulse 0.35s ease-in-out infinite alternate;
 }
 
 #controls-info {
     position: absolute;
-    top: 30px;
-    left: 30px;
-    background: rgba(0, 0, 0, 0.7);
-    border: 1px solid #333;
+    bottom: 24px;
+    left: 24px;
+    padding: 14px 16px;
+    background: rgba(5, 15, 20, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 10px;
-    padding: 15px 20px;
     backdrop-filter: blur(10px);
 }
 
 #controls-info h3 {
+    margin-bottom: 8px;
     color: #00ff88;
-    margin-bottom: 10px;
-    font-size: 16px;
+    font-size: 14px;
 }
 
 #controls-info p {
-    font-size: 13px;
-    color: #ccc;
-    margin: 5px 0;
+    margin: 4px 0;
+    color: #c5d0d5;
+    font-size: 12px;
 }
 
 #controls-info strong {
-    color: #fff;
     display: inline-block;
-    min-width: 50px;
+    min-width: 48px;
+    color: #fff;
+}
+
+#toast {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    padding: 10px 18px;
+    color: #06120d;
+    background: #00ff88;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    opacity: 0;
+    transform: translate(-50%, 12px);
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+#toast.visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+}
+
+#garage-menu {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: rgba(2, 8, 12, 0.82);
+    backdrop-filter: blur(12px);
+}
+
+#garage-menu.hidden {
+    display: none;
+}
+
+.garage-panel {
+    width: min(1050px, 100%);
+    max-height: 90vh;
+    overflow: auto;
+    padding: 24px;
+    background: linear-gradient(145deg, rgba(15, 29, 36, 0.98), rgba(7, 17, 23, 0.98));
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    border-radius: 16px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+}
+
+.garage-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.eyebrow {
+    color: #00ff88;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+.garage-header h2 {
+    margin-top: 4px;
+    font-size: 30px;
+}
+
+#garage-cards {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.garage-card {
+    --car-color: #ff0044;
+    display: flex;
+    gap: 14px;
+    width: 100%;
+    padding: 16px;
+    color: #fff;
+    text-align: left;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    transition: border-color 0.15s, background 0.15s, transform 0.15s;
+}
+
+.garage-card:hover,
+.garage-card.selected {
+    background: rgba(0, 255, 136, 0.08);
+    border-color: var(--car-color);
+    transform: translateY(-2px);
+}
+
+.car-swatch {
+    flex: 0 0 12px;
+    min-height: 110px;
+    background: var(--car-color);
+    border-radius: 6px;
+    box-shadow: 0 0 18px color-mix(in srgb, var(--car-color) 60%, transparent);
+}
+
+.car-copy {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.car-category {
+    color: #9fb0b8;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.car-copy strong {
+    margin-bottom: 5px;
+    font-size: 19px;
+}
+
+.car-stat {
+    display: flex;
+    justify-content: space-between;
+    color: #b8c4ca;
+    font-size: 11px;
+}
+
+.car-stat b {
+    color: #fff;
+}
+
+.stat-track {
+    display: block;
+    height: 4px;
+    overflow: hidden;
+    background: #29373d;
+    border-radius: 3px;
+}
+
+.stat-track > span {
+    display: block;
+    height: 100%;
+    background: var(--car-color);
+}
+
+.garage-help {
+    margin-top: 18px;
+    color: #9fb0b8;
+    font-size: 12px;
+    text-align: center;
 }
 
 #loading-screen {
     position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    inset: 0;
     z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
     transition: opacity 0.5s ease;
 }
 
@@ -108,29 +381,73 @@ body {
 }
 
 .loading-content h1 {
-    font-size: 36px;
-    color: #00ff88;
     margin-bottom: 10px;
+    color: #00ff88;
+    font-size: 36px;
     text-shadow: 0 0 20px #00ff88;
 }
 
 .loading-content p {
-    color: #888;
-    font-size: 16px;
     margin-bottom: 30px;
+    color: #9fb0b8;
+    font-size: 16px;
 }
 
 .spinner {
     width: 50px;
     height: 50px;
+    margin: 0 auto;
     border: 4px solid #333;
     border-top: 4px solid #00ff88;
     border-radius: 50%;
     animation: spin 1s linear infinite;
-    margin: 0 auto;
 }
 
 @keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes collision-flash {
+    50% { border-color: #ff5454; box-shadow: 0 0 24px rgba(255, 84, 84, 0.65); }
+}
+
+@keyframes drift-pulse {
+    from { opacity: 0.55; }
+    to { opacity: 1; }
+}
+
+@media (max-width: 800px) {
+    #controls-info {
+        display: none;
+    }
+
+    #garage-cards {
+        grid-template-columns: 1fr;
+    }
+
+    #minimap-panel {
+        top: 82px;
+        right: 12px;
+        width: 130px;
+    }
+
+    #minimap {
+        width: 130px;
+        height: 130px;
+    }
+
+    #top-bar,
+    #speedometer {
+        right: 12px;
+        left: 12px;
+    }
+
+    #top-bar {
+        top: 12px;
+    }
+
+    #speedometer {
+        bottom: 12px;
+        width: 180px;
+    }
 }
