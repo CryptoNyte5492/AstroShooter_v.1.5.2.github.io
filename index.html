@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open World Racing - Phase 2</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="game-container"></div>
+
+    <div id="ui-container">
+        <div id="top-bar">
+            <div id="vehicle-label">
+                <span id="vehicle-category">Sport</span>
+                <strong id="vehicle-name">Phantom GT</strong>
+            </div>
+            <button id="garage-toggle" type="button">G · Garage</button>
+        </div>
+
+        <div id="minimap-panel">
+            <canvas id="minimap" width="180" height="180" aria-label="Minimap"></canvas>
+            <span>MINIMAP</span>
+        </div>
+
+        <div id="speedometer">
+            <div id="gear">N</div>
+            <div id="speed-value">0</div>
+            <div id="speed-unit">KM/H</div>
+            <div id="speed-track"><div id="speed-fill"></div></div>
+            <div id="drift-indicator">DRIFT</div>
+        </div>
+
+        <div id="controls-info">
+            <h3>Controls</h3>
+            <p><strong>W</strong> Accelerate</p>
+            <p><strong>S</strong> Brake / Reverse</p>
+            <p><strong>A D</strong> Steer</p>
+            <p><strong>Space</strong> Handbrake / Drift</p>
+            <p><strong>G</strong> Garage</p>
+            <p><strong>R</strong> Reset vehicle</p>
+        </div>
+
+        <div id="toast" role="status"></div>
+    </div>
+
+    <div id="garage-menu" class="hidden" aria-hidden="true" role="dialog" aria-label="Garage">
+        <div class="garage-panel">
+            <div class="garage-header">
+                <div>
+                    <span class="eyebrow">YOUR COLLECTION</span>
+                    <h2>Garage</h2>
+                </div>
+                <button id="garage-close" type="button">Close · G</button>
+            </div>
+            <div id="garage-cards"></div>
+            <p class="garage-help">Click a car to drive · Arrow keys to browse · Enter to select · 1–8 quick select</p>
+        </div>
+    </div>
+
+    <div id="loading-screen">
+        <div class="loading-content">
+            <h1>Open World Racing</h1>
+            <p>Phase 2 - Building the world...</p>
+            <div class="spinner"></div>
+        </div>
+    </div>
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "./vendor/three/three.module.js"
+        }
+    }
+    </script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
